@@ -1,6 +1,6 @@
 export const topics=['컴퓨터비전','LLM / NLP','멀티모달','생성모델','경량화 / 시스템','로보틱스','의료 / 바이오','강화학습','그래프 / 데이터마이닝','AI 안전성','음성 / 오디오','AI 이론 / 최적화'];
 export const goals=['대기업·AI 연구소 취업','스타트업·창업','해외 포닥·학계 진출','미정 · 연구 몰입'];
-export const initial={course:'석사',topics:['멀티모달','경량화 / 시스템','로보틱스'],goal:goals[0],experience:'구현·프로젝트 중심',major:'관련 전공',scale:'무관',style:'무관',text:'VLA 모델, 온디바이스 AI'};
+export const initial={course:'석사',topics:['멀티모달','경량화 / 시스템','로보틱스'],goal:goals[0],experience:'구현·프로젝트 중심',major:'관련 전공',scale:'무관',style:'무관',text:''};
 const rows=[
 ['MIND','Multimodal Intelligence Lab','김하준','인공지능대학원',[2,0,1],22,18,11,0,'대형','원천·이론 중심',true,'시각·언어 통합 모델, 멀티모달 추론, 효율적 학습','VLM, VLA, 비전 언어, 이미지 이해','Efficient Visual-Language Reasoning','CVPR'],
 ['EDGE','Efficient AI Systems Lab','이서윤','컴퓨터공학과',[4,2,11],14,15,8,0,'중형','산학·응용 중심',true,'모델 압축, 저비트 양자화, 온디바이스 추론','4-bit 양자화, 온디바이스, 모델 압축, VLA','Low-bit Models for On-device Intelligence','MLSys'],

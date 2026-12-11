@@ -32,3 +32,10 @@ npm run build
 - `paperExamples[].url`: 논문 원문
 
 현재 URL은 모두 null이며 등록 예정 또는 미연결 상태를 표시합니다. 임의의 실제 인물 사진이나 가짜 출처를 사용하지 않습니다. 이미지 로드 실패 시 대체 표시를 제공합니다.
+
+## 헤더 이미지
+POSTECH 공식 로고: https://www.postech.ac.kr/eng/about/logo.do
+사용 파일: public/images/postech-logo.png
+원본: https://www.postech.ac.kr/_res/postech/kor/img/sub/postech_default_logo.png
+
+추가 조건은 기본값 없이 시작하며 자유 입력 안내는 placeholder로 제공합니다. 관심 분야 선택 안내와 경고는 해당 단계에만 표시합니다.
