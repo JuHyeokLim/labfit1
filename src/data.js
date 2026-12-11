@@ -1,7 +1,9 @@
-import {emptyDetails,calculateBase} from './pipeline-v1.js';
-export const topics=['컴퓨터비전','LLM / NLP','멀티모달','생성모델','경량화 / 시스템','로보틱스','의료 / 바이오','강화학습','그래프 / 데이터마이닝','AI 안전성','음성 / 오디오','AI 이론 / 최적화'];
+import {emptyDetails,calculateBase,finalizeScore} from './pipeline-v1.js';
+import {topics} from './taxonomy.js';
+import {exampleAssessments} from './example-assessments.js';
+export {topics} from './taxonomy.js';
 export const goals=['대기업·AI 연구소 취업','스타트업·창업','해외 포닥·학계 진출','미정 · 연구 몰입'];
-export const initial={course:'석사',topics:['멀티모달','경량화 / 시스템','로보틱스'],goal:goals[0],experience:'구현·프로젝트 중심',major:'관련 전공',scale:'무관',style:'무관',details:emptyDetails()};
+export const initial={course:'석사',topics:[topics[2],topics[4],topics[5]],goal:goals[0],experience:'구현·프로젝트 중심',major:'관련 전공',scale:'무관',style:'무관',details:emptyDetails()};
 const rows=[
 ['MIND','Multimodal Intelligence Lab','김하준','인공지능대학원',[2,0,1],22,18,11,0,'대형','원천·이론 중심',true,'시각·언어 통합 모델, 멀티모달 추론, 효율적 학습','VLM, VLA, 비전 언어, 이미지 이해','Efficient Visual-Language Reasoning','CVPR'],
 ['EDGE','Efficient AI Systems Lab','이서윤','컴퓨터공학과',[4,2,11],14,15,8,0,'중형','산학·응용 중심',true,'모델 압축, 저비트 양자화, 온디바이스 추론','4-bit 양자화, 온디바이스, 모델 압축, VLA','Low-bit Models for On-device Intelligence','MLSys'],
@@ -35,9 +37,9 @@ export const labs=rows.map((r,i)=>{
  const yearly=[{year:2023,count:Math.round(r[6]*.55),top:Math.round(r[7]*.55)},{year:2024,count:Math.round(r[6]*.7),top:Math.round(r[7]*.7)},{year:2025,count:recentFirst,top:topFirst},{year:2026,count:r[6]-recentFirst,top:r[7]-topFirst}];
  const phd=Math.floor(r[5]*.4),intern=Math.floor(r[5]*.15),integrated=Math.floor(r[5]*.2);
  const alumni=i===2||i===6||i===9?null:careerLabels.map((label,j)=>({label,count:j===r[8]?5+i%3:1+i%2}));
- return {id:i,slug:r[0].toLowerCase(),short:r[0],name:r[1],pi:r[2],dept:r[3],tags:r[4].map(t=>topics[t]),members:r[5],papers:r[6],top:r[7],career:r[8],scale:r[9],style:r[10],intern:r[11],summary:r[12],keywords:r[13],paper:r[14],venue:r[15],venues:venues[i],color:['blue','mint','violet','orange'][i%4],
+ return {id:i,slug:r[0].toLowerCase(),short:r[0],name:r[1],pi:r[2],dept:r[3],tags:r[4].map(t=>topics[t]),members:r[5],papers:r[6],top:r[7],career:r[8],scale:r[9],style:i===2||i===6?null:r[10],intern:r[11],summary:r[12],keywords:r[13],paper:r[14],venue:r[15],venues:venues[i],color:['blue','mint','violet','orange'][i%4],
  professorPhotoUrl:null,professorPhotoSourceUrl:null,professorPhotoAlt:r[2]+' 교수 사진',photoUrl:null,photoSourceUrl:null,photoAlt:r[1]+' 연구실 사진',labUrl:null,recruitmentUrl:null,contactUrl:null,checkedAt:null,
- recruiting:i===9?false:i===6?null:true,docs:i%2?['CV','성적표','포트폴리오']:['CV','성적표','연구계획서'],description:details[i][0],yearly,alumni,
+ recruiting:i===9?false:i===6?null:true,docs:i%2?['CV','성적표','포트폴리오']:['CV','성적표','연구계획서'],description:details[i][0],yearly,alumni,paperCollectionStatus:i===6?'INCOMPLETE':'COMPLETE',
  memberGroups:[{label:'박사',count:phd},{label:'석박통합',count:integrated},{label:'석사',count:r[5]-phd-intern-integrated},{label:'인턴',count:intern}],
  paperExamples:[r[14],details[i][1],details[i][2]].map((title,j)=>({id:`${i}-${j}`,title,venue:venues[i][j],year:j===2?2025:2026,url:null,abstract:details[i][0]})),
  recruitment:[{course:'학부 인턴',status:r[11],period:null,requirement:'지원 동기 · 관심 연구 · 인턴 가능 기간'},{course:'대학원',status:i===9?false:i===6?null:true,period:null,requirement:'관련 분야 기초 · 연구 관심사 · 경험 정리'}]};
@@ -45,24 +47,25 @@ export const labs=rows.map((r,i)=>{
 export function recruitmentStatus(lab,profile){return profile.course==='학부 인턴'?lab.intern:lab.recruiting;}
 export function matchingTopics(lab,profile){return profile.topics.filter(t=>lab.tags.includes(t));}
 export function matchingKeywords(){return [];}
-export function careerEvidence(lab,profile){if(!lab.alumni)return {known:false,count:0,total:0,label:'진로 정보 미공개'};const goal=goals.indexOf(profile.goal);const total=lab.alumni.reduce((s,x)=>s+x.count,0);if(goal===3)return {known:true,count:total,total,label:`공개 진로 사례 ${total}건`};const count=lab.alumni[goal]?.count||0;return {known:true,count,total,label:`${careerLabels[goal]} ${count}건 / 공개 ${total}건`};}
+export function careerEvidence(lab,profile){if(!lab.alumni?.length||!lab.alumni.some(a=>a.count>0))return {known:false,count:0,total:0,label:'진로 정보 미공개'};const goal=goals.indexOf(profile.goal);const total=lab.alumni.reduce((s,x)=>s+x.count,0);if(goal===3)return {known:true,count:total,total,label:`공개 진로 사례 ${total}건`};const count=lab.alumni[goal]?.count||0;return {known:true,count,total,label:`${careerLabels[goal]} ${count}건 / 공개 ${total}건`};}
 export function connection(lab,profile){const kw=matchingKeywords(lab,profile);if(kw.length)return `${kw.join(' · ')} 관련 연구`;const mt=matchingTopics(lab,profile);return mt.length?`${mt.join(' · ')} 분야 일치`:'직접 일치 분야 없음';}
-export function rank(profile,{includeIneligible=false}={}){
+export function scoreLab(l,profile){
  const tw=[.5,.3,.2].slice(0,profile.topics.length),total=tw.reduce((a,b)=>a+b,0)||1;
- return labs.filter(l=>includeIneligible||recruitmentStatus(l,profile)!==false).map(l=>{
- const topic=profile.topics.reduce((sum,t,i)=>sum+(l.tags.includes(t)?tw[i]:0),0)/total;
- const career=profile.goal===goals[3]||!l.alumni?.length? .5:l.alumni[goals.indexOf(profile.goal)].count/l.alumni.reduce((sum,a)=>sum+a.count,0);
- const env=[];if(profile.scale!=='무관')env.push(l.scale==null ? .5 : Number(l.scale===profile.scale));if(profile.style!=='무관')env.push(l.style==null ? .5 : Number(l.style===profile.style));
- const environment=env.length?env.reduce((a,b)=>a+b,0)/env.length:.5;
- const activity=Math.min(l.papers/20,1);
- const calc=calculateBase({topic,career,environment,activity},{career:profile.goal!==goals[3],environment:env.length>0});
- return {...l,topic:Math.round(topic*100),momentum:Math.round(activity*100),careerScore:Math.round(career*100),environmentScore:Math.round(environment*100),fit:Math.round((career+environment)/2*100),score:calc.base,baseScore:calc.base,detailAdjustment:0,detailStatus:'NOT_CONNECTED',baseWeights:calc.weights};
- }).sort((a,b)=>b.score-a.score||b.baseScore-a.baseScore||a.id-b.id);
+ const topic=l.tags?.length&&profile.topics.length?profile.topics.reduce((sum,t,i)=>sum+(l.tags.includes(t)?tw[i]:0),0)/total:null;
+ const ce=careerEvidence(l,profile);
+ const features={topic,activity:l.paperCollectionStatus==='COMPLETE'&&Number.isFinite(l.papers)?Math.min(l.papers/20,1):null,career:ce.known&&ce.total>0?ce.count/ce.total:null,scale:l.scale==null?null:Number(l.scale===profile.scale),style:l.style==null?null:Number(l.style===profile.style)};
+ const active={career:profile.goal!==goals[3],scale:profile.scale!=='무관',style:profile.style!=='무관'};
+ const calc=calculateBase(features,active),sample=exampleAssessments(l,profile),final=finalizeScore(calc.base,sample.assessments);
+ const excluded=Object.keys(calc.weights).filter(k=>calc.weights[k]===0).map(key=>({key,reason:active[key]===false?'미정·무관':key==='activity'?'집계 미완료':'미공개'}));
+ return {...l,topic:topic==null?null:Math.round(topic*100),momentum:features.activity==null?null:Math.round(features.activity*100),score:final.final,baseScore:calc.base,detailAdjustment:final.adjustment,baseWeights:calc.weights,features,excluded,coverage:calc.coverage,availableWeight:calc.availableWeight,assessments:sample.assessments,evidenceDocuments:sample.documents,eligible:recruitmentStatus(l,profile)!==false};
 }
-
+export function compareScores(a,b){return (b.score??-Infinity)-(a.score??-Infinity)||(b.baseScore??-Infinity)-(a.baseScore??-Infinity)||a.id-b.id;}
+export function rank(profile,{includeIneligible=false}={}){
+ return labs.map(l=>scoreLab(l,profile)).filter(l=>includeIneligible||(l.eligible&&l.score!=null)).sort(compareScores);
+}
 export function conditionRecommendations(profile,kind,value){
  if(kind==='topic')return rank({...profile,topics:[value]}).filter(l=>l.tags.includes(value)).slice(0,3);
- if(kind==='course'){const p={...profile,course:value};return rank(p).sort((a,b)=>Number(recruitmentStatus(b,p)===true)-Number(recruitmentStatus(a,p)===true)||b.score-a.score).slice(0,3);}
- if(kind==='career'){const p={...profile,goal:value};return rank(p).filter(l=>l.alumni).sort((a,b)=>{const ea=careerEvidence(a,p),eb=careerEvidence(b,p);return eb.count/eb.total-ea.count/ea.total||eb.count-ea.count||b.topic-a.topic;}).slice(0,3);}
- return rank(profile).sort((a,b)=>{const match=l=>Number(profile.scale!=='무관'&&l.scale===profile.scale)+Number(profile.style!=='무관'&&l.style===profile.style);return match(b)-match(a)||b.score-a.score;}).slice(0,3);
+ if(kind==='course'){const p={...profile,course:value};return rank(p).filter(l=>recruitmentStatus(l,p)===true).slice(0,3);}
+ if(kind==='career'){if(value===goals[3])return rank({...profile,goal:value}).slice(0,3);const p={...profile,goal:value};return rank(p).filter(l=>{const e=careerEvidence(l,p);return e.known&&e.count>0;}).slice(0,3);}
+ return rank(profile).filter(l=>(profile.scale==='무관'||l.scale===profile.scale)&&(profile.style==='무관'||l.style===profile.style)).slice(0,3);
 }
