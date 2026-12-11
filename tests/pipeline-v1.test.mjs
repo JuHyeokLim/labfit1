@@ -38,3 +38,19 @@ for(const l of labs)assert.ok(l.tags.every(t=>topics.includes(t)));
 for(const l of [...rank(initial),...sample]){const weights=Object.values(l.baseWeights).reduce((a,b)=>a+b,0);assert.ok(Math.abs(weights-1)<1e-9);}
 console.log('통과: 12개 태그, 배점·결측·미정 재정규화, 자료 부족·수집 실패, 연구 상세 전용 보정·범위, 근거 검증, 예시/자유입력 구분, 조건별 후보');
 console.log('예시 TOP 3:',sample.slice(0,3).map(l=>`${l.short} ${l.baseScore} ${l.detailAdjustment>=0?'+':''}${l.detailAdjustment} = ${l.score}`).join(' / '));
+// Public snapshots and fictional assessments must never leak into one another.
+const publicRows=rank(initial,{includeIneligible:true});
+assert.equal(publicRows.length,5);
+assert.ok(publicRows.every(l=>l.dataset==='public'&&l.sourceDocuments.length&&l.labUrl.startsWith('https://')));
+assert.ok(rank(EXAMPLE_INPUT).every(l=>l.dataset==='example'));
+for(const l of publicRows){
+ assert.equal(l.detailAdjustment,0);
+ assert.ok(l.sourceDocuments.every(d=>d.source_url.startsWith('https://')&&d.checked_at==='2026-12-12'));
+ assert.ok(l.paperExamples.every(p=>p.url.startsWith('https://')&&p.abstract===null));
+ if(l.paperCollectionStatus==='COMPLETE')assert.equal(l.yearly.reduce((n,y)=>n+y.count,0),l.papers);
+ else assert.equal(l.baseWeights.activity,0);
+}
+assert.equal(scoreLab(labs.find(l=>l.slug==='postech-mlv'),{...initial,course:'석박통합'}).eligible,true);
+const liveInput={...initial,details:{...initial.details,topics:{[initial.topics[0]]:'RAG'}}};
+assert.ok(rank(liveInput).every(l=>l.detailAdjustment===0&&l.assessments.every(a=>a.verdict==='PENDING')));
+console.log('통과: 공개 5곳/가상 자료 격리, 출처·확인일, 집계 검산, 미집계 제외, 세부 과정 미확인 유지, 자동 판정 대기');

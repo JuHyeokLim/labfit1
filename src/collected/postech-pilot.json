@@ -1,0 +1,659 @@
+{
+  "checkedAt": "2026-12-12",
+  "scope": "POSTECH AI 대학원 공식 소개 연구그룹 5곳의 부분 수집",
+  "labs": [
+    {
+      "slug": "postech-lil",
+      "short": "LIL",
+      "name": "Language & Intelligence Lab",
+      "pi": "김형훈",
+      "dept": "인공지능대학원·컴퓨터공학과",
+      "tagIndices": [
+        1,
+        2,
+        5
+      ],
+      "labUrl": "https://sites.google.com/view/language-intelligence-lab",
+      "profileUrl": "https://hyounghk.github.io/",
+      "professorPhotoUrl": "https://hyounghk.github.io/hyounghk.jpg",
+      "summary": "언어 모델, 멀티모달 대화, Embodied AI",
+      "description": "자연어처리·멀티모달 학습·Embodied AI를 연구하는 그룹이다. 김형훈 교수 홈페이지와 연구실 공식 모집·논문 목록을 기준으로 정리했다.",
+      "keywords": "LLM NLP Agent RAG VLM 대화 멀티모달",
+      "intern": true,
+      "recruiting": true,
+      "recruitingByCourse": {
+        "석사": true,
+        "박사": true,
+        "석박통합": null
+      },
+      "recruitmentUrl": "https://sites.google.com/view/language-intelligence-lab",
+      "recruitmentNote": "공식 홈페이지에 PhD/MS/Intern 모집 안내. 학기 중 시간·기간·서류는 별도 확인.",
+      "docs": [],
+      "members": null,
+      "memberGroups": [],
+      "papers": 21,
+      "yearly": [
+        {
+          "year": 2025,
+          "count": 7
+        },
+        {
+          "year": 2026,
+          "count": 14
+        }
+      ],
+      "paperCollectionStatus": "COMPLETE",
+      "paperCountBasis": "공식 Publications의 2025·2026년 발표 목록 21건 수기 확인. 학회·Findings 포함, 2024년 이전 제외.",
+      "publicationUrl": "https://sites.google.com/view/language-intelligence-lab/publications",
+      "venues": [
+        "EMNLP",
+        "ACL",
+        "ICLR"
+      ],
+      "paperExamples": [
+        {
+          "id": "lil-chronobias",
+          "title": "ChronoBias: A Benchmark for Evaluating Time-conditional Group Bias in the Time-sensitive Knowledge of Large Language Models",
+          "venue": "Findings of EMNLP",
+          "year": 2025,
+          "url": "https://aclanthology.org/2025.findings-emnlp.405/",
+          "sourceUrl": "https://sites.google.com/view/language-intelligence-lab/publications",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        },
+        {
+          "id": "lil-aqua",
+          "title": "AQuA: Toward Strategic Response Generation for Ambiguous Visual Questions",
+          "venue": "ICLR",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2603.07394",
+          "sourceUrl": "https://sites.google.com/view/language-intelligence-lab/publications",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        }
+      ],
+      "sourceDocuments": [
+        {
+          "doc_id": "lil-research",
+          "scope": "RESEARCH",
+          "title": "연구 분야",
+          "content": "공식 연구 분야로 자연어처리, 멀티모달 학습, Embodied AI를 제시한다.",
+          "source_url": "https://sites.google.com/view/language-intelligence-lab",
+          "checked_at": "2026-12-12",
+          "quote": "Natural Language Processing"
+        },
+        {
+          "doc_id": "lil-join",
+          "scope": "RECRUITMENT",
+          "title": "모집 안내",
+          "content": "박사·석사·인턴 지원자를 모집한다. 상세 참여 시간과 기간은 안내에 없다.",
+          "source_url": "https://sites.google.com/view/language-intelligence-lab",
+          "checked_at": "2026-12-12",
+          "quote": "students (PhD/MS/Intern)"
+        }
+      ],
+      "dataset": "public",
+      "id": 0,
+      "checkedAt": "2026-12-12",
+      "scale": null,
+      "style": null,
+      "alumni": null,
+      "color": "blue",
+      "professorPhotoSourceUrl": "https://hyounghk.github.io/",
+      "photoAlt": "Language & Intelligence Lab 공식 갤러리 사진",
+      "professorPhotoAlt": "김형훈 교수",
+      "photoUrl": null,
+      "photoSourceUrl": null,
+      "careerReferences": [],
+      "careerCollectionStatus": "UNKNOWN",
+      "directoryUrl": "https://ai.postech.ac.kr/research-field",
+      "tagSourceUrls": [
+        "https://sites.google.com/view/language-intelligence-lab"
+      ],
+      "recruitment": [
+        {
+          "course": "학부 인턴",
+          "status": true,
+          "period": null,
+          "requirement": "공식 홈페이지에 PhD/MS/Intern 모집 안내. 학기 중 시간·기간·서류는 별도 확인."
+        },
+        {
+          "course": "대학원",
+          "status": true,
+          "period": null,
+          "requirement": "공식 홈페이지에 PhD/MS/Intern 모집 안내. 학기 중 시간·기간·서류는 별도 확인."
+        }
+      ],
+      "contactUrl": "https://sites.google.com/view/language-intelligence-lab",
+      "paper": "ChronoBias: A Benchmark for Evaluating Time-conditional Group Bias in the Time-sensitive Knowledge of Large Language Models",
+      "venue": "EMNLP"
+    },
+    {
+      "slug": "postech-eco",
+      "short": "ECo",
+      "name": "Efficient Computing Lab",
+      "pi": "박은혁",
+      "dept": "인공지능대학원·컴퓨터공학과",
+      "tagIndices": [
+        4,
+        1,
+        3
+      ],
+      "labUrl": "https://sites.google.com/view/eh-p/",
+      "profileUrl": "https://sites.google.com/view/eh-p/members",
+      "professorPhotoUrl": null,
+      "summary": "LLM 양자화·압축, 생성모델 가속, HW/SW 최적화",
+      "description": "기계학습 알고리즘을 실제 컴퓨팅 환경에서 효율적으로 실행하는 방법을 연구한다. LLM 최적화와 시각 생성모델 가속이 주요 연구 축이다.",
+      "keywords": "LLM quantization compression 양자화 KV cache 가속 diffusion",
+      "intern": true,
+      "recruiting": true,
+      "recruitmentUrl": "https://sites.google.com/view/eh-p/",
+      "recruitmentNote": "대학원생·학부생 모집 안내 확인. CV와 석차 정보가 포함된 성적표 요청. 세부 대학원 과정은 미확인.",
+      "docs": [
+        "CV",
+        "성적표(석차 포함)"
+      ],
+      "members": 12,
+      "memberGroups": [
+        {
+          "label": "박사",
+          "count": 1
+        },
+        {
+          "label": "석박통합",
+          "count": 5
+        },
+        {
+          "label": "석사",
+          "count": 6
+        }
+      ],
+      "memberSourceUrl": "https://sites.google.com/view/eh-p/members",
+      "papers": 21,
+      "yearly": [
+        {
+          "year": 2025,
+          "count": 13
+        },
+        {
+          "year": 2026,
+          "count": 8
+        }
+      ],
+      "paperCollectionStatus": "COMPLETE",
+      "paperCountBasis": "공식 Publication의 2025년 학회 12건·저널 1건, 2026년 학회 8건. ICML·워크숍 중복 표기는 1건으로 집계.",
+      "publicationUrl": "https://sites.google.com/view/eh-p/publication",
+      "venues": [
+        "NeurIPS",
+        "EMNLP",
+        "ICML"
+      ],
+      "paperExamples": [
+        {
+          "id": "eco-gralora",
+          "title": "GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning",
+          "venue": "NeurIPS",
+          "year": 2025,
+          "url": "https://sites.google.com/view/eh-p/publication",
+          "sourceUrl": "https://sites.google.com/view/eh-p/publication",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        },
+        {
+          "id": "eco-mobkv",
+          "title": "MOB-KV: Mixture-of-Basis for Key-Value Cache Compression",
+          "venue": "EMNLP",
+          "year": 2026,
+          "url": "https://sites.google.com/view/eh-p/publication",
+          "sourceUrl": "https://sites.google.com/view/eh-p/publication",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        }
+      ],
+      "careerCollectionStatus": "REVIEW",
+      "careerReferences": [
+        "KT",
+        "LG AI research",
+        "Samsung Research",
+        "USC 박사과정",
+        "SAIT"
+      ],
+      "sourceDocuments": [
+        {
+          "doc_id": "eco-research",
+          "scope": "RESEARCH",
+          "title": "연구 방향",
+          "content": "LLM 양자화·모델 압축·추론 효율·효율적 미세조정을 연구하며, 시각 생성모델의 지연시간을 줄이는 가속 연구도 수행한다.",
+          "source_url": "https://sites.google.com/view/eh-p/research",
+          "checked_at": "2026-12-12",
+          "quote": "Large Language Model Optimization"
+        },
+        {
+          "doc_id": "eco-join",
+          "scope": "RECRUITMENT",
+          "title": "모집 안내",
+          "content": "대학원생·학부생 지원자를 모집하며 CV와 석차가 포함된 성적표를 요청한다.",
+          "source_url": "https://sites.google.com/view/eh-p/",
+          "checked_at": "2026-12-12",
+          "quote": "graduate and undergraduate students"
+        },
+        {
+          "doc_id": "eco-members",
+          "scope": "MEMBERS",
+          "title": "공개 구성원·진로",
+          "content": "Students 항목의 재학생 12명을 확인했다. 졸업생 소속은 공개되어 있으며 진로 경로 분류 검토 전이므로 점수에는 반영하지 않는다.",
+          "source_url": "https://sites.google.com/view/eh-p/members",
+          "checked_at": "2026-12-12",
+          "quote": "Students"
+        }
+      ],
+      "dataset": "public",
+      "id": 1,
+      "checkedAt": "2026-12-12",
+      "scale": null,
+      "style": null,
+      "alumni": null,
+      "color": "mint",
+      "professorPhotoSourceUrl": "https://sites.google.com/view/eh-p/members",
+      "photoAlt": "Efficient Computing Lab 공식 갤러리 사진",
+      "professorPhotoAlt": "박은혁 교수",
+      "photoUrl": null,
+      "photoSourceUrl": null,
+      "directoryUrl": "https://ai.postech.ac.kr/research-field",
+      "tagSourceUrls": [
+        "https://sites.google.com/view/eh-p/research"
+      ],
+      "recruitment": [
+        {
+          "course": "학부 인턴",
+          "status": true,
+          "period": null,
+          "requirement": "대학원생·학부생 모집 안내 확인. CV와 석차 정보가 포함된 성적표 요청. 세부 대학원 과정은 미확인."
+        },
+        {
+          "course": "대학원",
+          "status": true,
+          "period": null,
+          "requirement": "대학원생·학부생 모집 안내 확인. CV와 석차 정보가 포함된 성적표 요청. 세부 대학원 과정은 미확인."
+        }
+      ],
+      "contactUrl": "https://sites.google.com/view/eh-p/",
+      "paper": "GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning",
+      "venue": "NeurIPS",
+      "recruitingByCourse": {
+        "석사": null,
+        "박사": null,
+        "석박통합": null
+      }
+    },
+    {
+      "slug": "postech-mlv",
+      "short": "MLV",
+      "name": "Machine Learning and Vision Group",
+      "pi": "김광인",
+      "dept": "인공지능대학원·전자전기공학과",
+      "tagIndices": [
+        0,
+        1,
+        2,
+        5,
+        11
+      ],
+      "labUrl": "https://sites.google.com/view/mlvlab/home",
+      "profileUrl": "https://sites.google.com/view/mlvlab/home",
+      "professorPhotoUrl": null,
+      "summary": "멀티모달 RAG, 테이블 질의응답, 시각 기반 로봇 상호작용",
+      "description": "검색 증강 생성과 테이블 질의응답, 시각·언어를 활용한 로봇 조작, 블랙박스 최적화를 연구한다. 공식 연구 소개와 모집 안내를 기준으로 정리했다.",
+      "keywords": "RAG table QA multi-hop robot black box optimization 표 질의응답",
+      "intern": null,
+      "recruiting": true,
+      "recruitingByCourse": {
+        "석사": true,
+        "박사": true,
+        "석박통합": null
+      },
+      "recruitmentUrl": "https://sites.google.com/view/mlvlab/open-positions",
+      "recruitmentNote": "석사·박사 모집 안내. 수학·프로그래밍·의사소통·기계학습 기초를 확인하며 성적표와 석차 제출 요청. 인턴 모집은 미확인.",
+      "docs": [
+        "성적표(석차 포함)"
+      ],
+      "members": null,
+      "memberGroups": [],
+      "papers": 7,
+      "yearly": [
+        {
+          "year": 2025,
+          "count": 3
+        },
+        {
+          "year": 2026,
+          "count": 4
+        }
+      ],
+      "paperCollectionStatus": "COMPLETE",
+      "paperCountBasis": "공식 Publications의 2025년 3건·2026년 4건. 바로 다음 2024년 항목부터 제외.",
+      "publicationUrl": "https://sites.google.com/view/mlvlab/publications",
+      "venues": [
+        "ICML",
+        "ACL",
+        "CVPR"
+      ],
+      "paperExamples": [
+        {
+          "id": "mlv-hint",
+          "title": "HInT: Hypergraph Infusion at the Structural Layers Improves Table Understanding",
+          "venue": "ICML",
+          "year": 2026,
+          "url": "https://github.com/MLV-group/HInT",
+          "sourceUrl": "https://sites.google.com/view/mlvlab/publications",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        },
+        {
+          "id": "mlv-rep",
+          "title": "REP: Resource-Efficient Prompting for Rehearsal-Free Continual Learning",
+          "venue": "NeurIPS",
+          "year": 2025,
+          "url": "https://arxiv.org/abs/2406.04772",
+          "sourceUrl": "https://sites.google.com/view/mlvlab/publications",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        }
+      ],
+      "sourceDocuments": [
+        {
+          "doc_id": "mlv-research",
+          "scope": "RESEARCH",
+          "title": "연구 방향",
+          "content": "RAG 기반 질의응답에서 테이블·텍스트·이미지를 활용하며 여러 근거를 모으는 다중 홉 질의응답을 연구한다. 시각 기반 로봇 상호작용과 블랙박스 최적화도 연구 주제다.",
+          "source_url": "https://sites.google.com/view/mlvlab/research",
+          "checked_at": "2026-12-12",
+          "quote": "Retrieval augmented generation"
+        },
+        {
+          "doc_id": "mlv-join",
+          "scope": "RECRUITMENT",
+          "title": "모집 안내",
+          "content": "석사·박사 지원자를 모집하며 수학·프로그래밍·의사소통·기계학습 배경을 안내한다. 성적표와 석차를 요청한다.",
+          "source_url": "https://sites.google.com/view/mlvlab/open-positions",
+          "checked_at": "2026-12-12",
+          "quote": "[PhD and Masters in Machine Learning or Computer Vision]"
+        }
+      ],
+      "dataset": "public",
+      "id": 2,
+      "checkedAt": "2026-12-12",
+      "scale": null,
+      "style": null,
+      "alumni": null,
+      "color": "violet",
+      "professorPhotoSourceUrl": "https://sites.google.com/view/mlvlab/home",
+      "photoAlt": "Machine Learning and Vision Group 공식 갤러리 사진",
+      "professorPhotoAlt": "김광인 교수",
+      "photoUrl": null,
+      "photoSourceUrl": null,
+      "careerReferences": [],
+      "careerCollectionStatus": "UNKNOWN",
+      "directoryUrl": "https://ai.postech.ac.kr/research-field",
+      "tagSourceUrls": [
+        "https://sites.google.com/view/mlvlab/research"
+      ],
+      "recruitment": [
+        {
+          "course": "학부 인턴",
+          "status": null,
+          "period": null,
+          "requirement": "석사·박사 모집 안내. 수학·프로그래밍·의사소통·기계학습 기초를 확인하며 성적표와 석차 제출 요청. 인턴 모집은 미확인."
+        },
+        {
+          "course": "대학원",
+          "status": true,
+          "period": null,
+          "requirement": "석사·박사 모집 안내. 수학·프로그래밍·의사소통·기계학습 기초를 확인하며 성적표와 석차 제출 요청. 인턴 모집은 미확인."
+        }
+      ],
+      "contactUrl": "https://sites.google.com/view/mlvlab/open-positions",
+      "paper": "HInT: Hypergraph Infusion at the Structural Layers Improves Table Understanding",
+      "venue": "ICML"
+    },
+    {
+      "slug": "postech-cvlab",
+      "short": "CV",
+      "name": "POSTECH Computer Vision Lab",
+      "pi": "곽수하·조민수·손진희",
+      "dept": "인공지능대학원·컴퓨터공학과",
+      "tagIndices": [
+        0,
+        2,
+        5
+      ],
+      "labUrl": "https://cvlab.postech.ac.kr/",
+      "profileUrl": "https://cvlab.postech.ac.kr/~mcho/",
+      "professorPhotoUrl": "https://cvlab.postech.ac.kr/~mcho/files/chominsu.jpg",
+      "professorPhotoAlt": "조민수 교수 · 공동 연구실 교수진 중 1명",
+      "photoUrl": "https://cvlab.postech.ac.kr/data/file/gallery/00bb4722b5fb55149f67702e4ce02850_oPUkAKty_f4039eca5d6ebdca8ceb27f6c8b495f0537d66a8.jpg",
+      "photoSourceUrl": "https://cvlab.postech.ac.kr/gallery?sca=Group+Photo",
+      "summary": "3D 장면 이해, 멀티모달 인식, 언어 기반 로봇 조작",
+      "description": "여러 교수가 함께 운영하는 컴퓨터비전 연구실로, 개별 교수 연구실을 중복 등록하지 않았다. 공개 연구 분야에는 오픈보캐뷸러리 장면 이해, Embodied AI, 시각·언어 기반 로봇 조작 등이 포함된다.",
+      "keywords": "3D VLA embodied vision language 로봇 agent memory",
+      "intern": true,
+      "recruiting": true,
+      "recruitmentUrl": "https://cvlab.postech.ac.kr/",
+      "recruitmentNote": "연구참여 학생 및 신입생 모집 안내 확인. 세부 대학원 과정·기간은 공고 원문과 교수별 확인 필요.",
+      "docs": [],
+      "members": null,
+      "memberGroups": [],
+      "papers": null,
+      "yearly": [],
+      "paperCollectionStatus": "INCOMPLETE",
+      "paperCountBasis": "공동 연구실의 프리프린트·학회·저널 중복 검토 전. 활동 점수 제외.",
+      "publicationUrl": "https://cvlab.postech.ac.kr/page/publication",
+      "venues": [
+        "CVPR",
+        "ECCV",
+        "NeurIPS"
+      ],
+      "paperExamples": [
+        {
+          "id": "cv-wrist",
+          "title": "WristMimic: Full-Body Humanoid Control with Wrist-Guided Manipulation",
+          "venue": "ECCV",
+          "year": 2026,
+          "url": "https://cvlab.postech.ac.kr/research/4",
+          "sourceUrl": "https://cvlab.postech.ac.kr/research/4",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        },
+        {
+          "id": "cv-mosaic",
+          "title": "Mosaic3D: Foundation Dataset and Model for Open-Vocabulary 3D Segmentation",
+          "venue": "CVPR",
+          "year": 2025,
+          "url": "https://cvlab.postech.ac.kr/research/3",
+          "sourceUrl": "https://cvlab.postech.ac.kr/research/3",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        }
+      ],
+      "sourceDocuments": [
+        {
+          "doc_id": "cv-research",
+          "scope": "RESEARCH",
+          "title": "공동 연구실 연구 분야",
+          "content": "오픈보캐뷸러리 장면 이해, Embodied AI와 언어 기반 로봇 조작, 시각적 대응 관계를 연구한다.",
+          "source_url": "https://cvlab.postech.ac.kr/research",
+          "checked_at": "2026-12-12",
+          "quote": "Visual Correspondence & Geometric Matching"
+        },
+        {
+          "doc_id": "cv-robot",
+          "scope": "RESEARCH",
+          "title": "로봇 조작 연구",
+          "content": "시각·언어·행동 모델과 오픈보캐뷸러리 어포던스 접지를 활용한 로봇 조작을 다룬다.",
+          "source_url": "https://cvlab.postech.ac.kr/research/4",
+          "checked_at": "2026-12-12",
+          "quote": "Embodied AI & Language-Driven Robot Manipulation"
+        }
+      ],
+      "dataset": "public",
+      "id": 3,
+      "checkedAt": "2026-12-12",
+      "scale": null,
+      "style": null,
+      "alumni": null,
+      "color": "orange",
+      "professorPhotoSourceUrl": "https://cvlab.postech.ac.kr/~mcho/",
+      "photoAlt": "POSTECH Computer Vision Lab 공식 갤러리 사진",
+      "careerReferences": [],
+      "careerCollectionStatus": "UNKNOWN",
+      "directoryUrl": "https://ai.postech.ac.kr/research-field",
+      "tagSourceUrls": [
+        "https://cvlab.postech.ac.kr/research",
+        "https://cvlab.postech.ac.kr/research/4"
+      ],
+      "recruitment": [
+        {
+          "course": "학부 인턴",
+          "status": true,
+          "period": null,
+          "requirement": "연구참여 학생 및 신입생 모집 안내 확인. 세부 대학원 과정·기간은 공고 원문과 교수별 확인 필요."
+        },
+        {
+          "course": "대학원",
+          "status": true,
+          "period": null,
+          "requirement": "연구참여 학생 및 신입생 모집 안내 확인. 세부 대학원 과정·기간은 공고 원문과 교수별 확인 필요."
+        }
+      ],
+      "contactUrl": "https://cvlab.postech.ac.kr/",
+      "paper": "WristMimic: Full-Body Humanoid Control with Wrist-Guided Manipulation",
+      "venue": "CVPR",
+      "recruitingByCourse": {
+        "석사": null,
+        "박사": null,
+        "석박통합": null
+      }
+    },
+    {
+      "slug": "postech-dwml",
+      "short": "ML",
+      "name": "Machine Learning Lab · Dongwoo Kim Group",
+      "pi": "김동우",
+      "dept": "인공지능대학원·컴퓨터공학과",
+      "tagIndices": [
+        8,
+        9,
+        3,
+        1,
+        11
+      ],
+      "labUrl": "https://dongwookim-ml.github.io/",
+      "profileUrl": "https://dongwookim-ml.github.io/",
+      "professorPhotoUrl": "https://dongwookim-ml.github.io/images/profile.jpg",
+      "summary": "그래프 학습, 신뢰할 수 있는 AI, 생성모델, LLM Agent",
+      "description": "데이터와 모델의 기하학적 구조를 바탕으로 그래프 신경망, 신뢰성, 생성모델, 과학을 위한 머신러닝을 연구한다. 공개 연구 소개에는 LLM Agent와 전문가 협업도 포함된다.",
+      "keywords": "GNN privacy unlearning diffusion LLM Agent graph",
+      "intern": null,
+      "recruiting": true,
+      "recruitmentUrl": "https://dongwookim-ml.github.io/pages/join.html",
+      "recruitmentNote": "포스텍 학부생은 CSED399/499를 통한 연구 참여 안내. 외부 학생 참여는 현재 공석 없음이라고 명시되어 있으므로 지원자 소속에 따라 원문 확인 필요.",
+      "docs": [
+        "CV(대학원 합격 후)"
+      ],
+      "members": null,
+      "memberGroups": [],
+      "papers": null,
+      "yearly": [],
+      "paperCollectionStatus": "INCOMPLETE",
+      "paperCountBasis": "대표 연구 논문만 확인. 최근 2년 전체 목록 검토 전으로 활동 점수 제외.",
+      "publicationUrl": "https://dongwookim-ml.github.io/pages/research.html",
+      "venues": [
+        "NeurIPS",
+        "ICLR",
+        "EMNLP"
+      ],
+      "paperExamples": [
+        {
+          "id": "dw-librarian",
+          "title": "Long Live the Librarian! A Persistent Search Sub-Agent for Energy-Efficient Multi-Agent Software Engineering Systems",
+          "venue": "EMNLP",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2605.27787",
+          "sourceUrl": "https://dongwookim-ml.github.io/pages/research.html",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        },
+        {
+          "id": "dw-gnn",
+          "title": "Towards Bridging Generalization and Expressivity of Graph Neural Networks",
+          "venue": "ICLR",
+          "year": 2025,
+          "url": "https://arxiv.org/abs/2410.10051",
+          "sourceUrl": "https://dongwookim-ml.github.io/pages/research.html",
+          "abstract": null,
+          "collectionNote": "공식 목록에서 대표 논문만 발췌. 초록은 미수집."
+        }
+      ],
+      "sourceDocuments": [
+        {
+          "doc_id": "dw-research",
+          "scope": "RESEARCH",
+          "title": "연구 방향",
+          "content": "그래프 신경망의 일반화, 머신 언러닝·프라이버시, 신뢰할 수 있는 LLM Agent, 생성모델 학습을 연구한다.",
+          "source_url": "https://dongwookim-ml.github.io/pages/research.html",
+          "checked_at": "2026-12-12",
+          "quote": "Graph Neural Networks"
+        },
+        {
+          "doc_id": "dw-join",
+          "scope": "RECRUITMENT",
+          "title": "학부 연구 참여 조건",
+          "content": "포스텍 학부생의 교과목 연계 연구 참여를 안내하며 외부 학생은 현재 공석이 없다고 명시한다. 사용자 소속 미입력 시 일괄 제외하지 않는다.",
+          "source_url": "https://dongwookim-ml.github.io/pages/join.html",
+          "checked_at": "2026-12-12",
+          "quote": "Currently no openings for external students."
+        }
+      ],
+      "dataset": "public",
+      "id": 4,
+      "checkedAt": "2026-12-12",
+      "scale": null,
+      "style": null,
+      "alumni": null,
+      "color": "blue",
+      "professorPhotoSourceUrl": "https://dongwookim-ml.github.io/",
+      "photoAlt": "Machine Learning Lab · Dongwoo Kim Group 공식 갤러리 사진",
+      "professorPhotoAlt": "김동우 교수",
+      "photoUrl": null,
+      "photoSourceUrl": null,
+      "careerReferences": [],
+      "careerCollectionStatus": "UNKNOWN",
+      "directoryUrl": "https://ai.postech.ac.kr/research-field",
+      "tagSourceUrls": [
+        "https://dongwookim-ml.github.io/pages/research.html"
+      ],
+      "recruitment": [
+        {
+          "course": "학부 인턴",
+          "status": null,
+          "period": null,
+          "requirement": "포스텍 학부생은 CSED399/499를 통한 연구 참여 안내. 외부 학생 참여는 현재 공석 없음이라고 명시되어 있으므로 지원자 소속에 따라 원문 확인 필요."
+        },
+        {
+          "course": "대학원",
+          "status": true,
+          "period": null,
+          "requirement": "포스텍 학부생은 CSED399/499를 통한 연구 참여 안내. 외부 학생 참여는 현재 공석 없음이라고 명시되어 있으므로 지원자 소속에 따라 원문 확인 필요."
+        }
+      ],
+      "contactUrl": "https://dongwookim-ml.github.io/pages/join.html",
+      "paper": "Long Live the Librarian! A Persistent Search Sub-Agent for Energy-Efficient Multi-Agent Software Engineering Systems",
+      "venue": "NeurIPS",
+      "recruitingByCourse": {
+        "석사": null,
+        "박사": null,
+        "석박통합": null
+      }
+    }
+  ]
+}

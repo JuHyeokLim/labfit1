@@ -1,6 +1,6 @@
 import {topics} from './taxonomy.js';
 import {emptyDetails,validateAssessment} from './pipeline-v1.js';
-export const EXAMPLE_INPUT={course:'학부 인턴',topics:[topics[1],topics[2]],goal:'대기업·AI 연구소 취업',experience:'구현·프로젝트 중심',major:'관련 전공',scale:'소형',style:'산학·응용 중심',details:{...emptyDetails(),course:'학기 중 수업과 병행하고, 구현 프로젝트에 참여하고 싶습니다.',topics:{[topics[1]]:'RAG와 도구를 사용하는 AI Agent에 관심이 있습니다.',[topics[2]]:'이미지와 언어를 함께 이해하는 모델에 관심이 있습니다.'},career:'추론 최적화와 서비스 구현 직무를 희망합니다.',environment:'정기적인 개별 면담과 협업 프로젝트를 선호합니다.',background:'RAG 서비스 구현 경험이 있으며 논문 작성 경험은 없습니다.'}};
+export const EXAMPLE_INPUT={dataset:'example',course:'학부 인턴',topics:[topics[1],topics[2]],goal:'대기업·AI 연구소 취업',experience:'구현·프로젝트 중심',major:'관련 전공',scale:'소형',style:'산학·응용 중심',details:{...emptyDetails(),course:'학기 중 수업과 병행하고, 구현 프로젝트에 참여하고 싶습니다.',topics:{[topics[1]]:'RAG와 도구를 사용하는 AI Agent에 관심이 있습니다.',[topics[2]]:'이미지와 언어를 함께 이해하는 모델에 관심이 있습니다.'},career:'추론 최적화와 서비스 구현 직무를 희망합니다.',environment:'정기적인 개별 면담과 협업 프로젝트를 선호합니다.',background:'RAG 서비스 구현 경험이 있으며 논문 작성 경험은 없습니다.'}};
 // Fictional documents and reviewed, fixed verdicts for the exact example input only.
 const research={
  mind:[['PARTIAL','언어 모델의 외부 지식 검색을 연구합니다.','RAG 관련 검색은 확인, 도구 사용 Agent는 미확인'],['SUPPORTED','이미지와 언어를 함께 이해하는 모델을 연구합니다.','이미지·언어 통합 연구 확인']],
