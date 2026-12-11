@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {EXAMPLE_RESULTS,detailAdjustment,validateAssessment,normalizeDetails} from '../src/pipeline-v1.js';
+import {initial,rank} from '../src/data.js';
+assert.deepEqual(EXAMPLE_RESULTS.map(x=>[x.id,x.base,x.final]),[['A',80,90],['C',72,77],['D',76,76],['B',78,68]]);
+assert.equal(detailAdjustment([]),0);
+assert.equal(detailAdjustment([{field:'course',verdict:'UNKNOWN'}]),0);
+assert.equal(detailAdjustment([{field:'course',verdict:'SUPPORTED'},{field:'career',verdict:'PARTIAL'},{field:'environment',verdict:'UNKNOWN'},{field:'background',verdict:'CONFLICT'}]),7.5);
+assert.equal(detailAdjustment([{field:'topics:a',verdict:'SUPPORTED'},{field:'topics:b',verdict:'SUPPORTED'},{field:'topics:c',verdict:'CONFLICT'},{field:'course',verdict:'PARTIAL'}]),4.2);
+const documents=[{doc_id:'a',lab_id:'A',content:'학기 중 참여 가능'}];
+const valid={verdict:'SUPPORTED',reason:'일정 확인',evidence:[{doc_id:'a',quote:'학기 중 참여 가능'}]};
+assert.equal(validateAssessment(valid,documents,'A').verdict,'SUPPORTED');
+assert.equal(validateAssessment(valid,documents,'B').verdict,'UNKNOWN');
+assert.equal(validateAssessment({...valid,evidence:[{doc_id:'a',quote:'없는 문구'}]},documents,'A').verdict,'UNKNOWN');
+assert.equal(validateAssessment({...valid,evidence:[]},documents,'A').verdict,'UNKNOWN');
+assert.deepEqual(normalizeDetails({topics:['LLM/NLP'],details:{topics:{'LLM/NLP':'RAG',CV:'제거'}}}).topics,{'LLM/NLP':'RAG'});
+assert.deepEqual(rank(initial).map(x=>x.score),rank({...initial,details:{...initial.details,course:'주 2일만 가능'}}).map(x=>x.score));
+console.log('추천 정책 검증 통과: 예시 순위, 결측, 필드 평균, 근거 검증, 미연결 상세 입력');

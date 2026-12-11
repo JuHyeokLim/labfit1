@@ -1,6 +1,7 @@
+import {emptyDetails,calculateBase} from './pipeline-v1.js';
 export const topics=['컴퓨터비전','LLM / NLP','멀티모달','생성모델','경량화 / 시스템','로보틱스','의료 / 바이오','강화학습','그래프 / 데이터마이닝','AI 안전성','음성 / 오디오','AI 이론 / 최적화'];
 export const goals=['대기업·AI 연구소 취업','스타트업·창업','해외 포닥·학계 진출','미정 · 연구 몰입'];
-export const initial={course:'석사',topics:['멀티모달','경량화 / 시스템','로보틱스'],goal:goals[0],experience:'구현·프로젝트 중심',major:'관련 전공',scale:'무관',style:'무관',text:''};
+export const initial={course:'석사',topics:['멀티모달','경량화 / 시스템','로보틱스'],goal:goals[0],experience:'구현·프로젝트 중심',major:'관련 전공',scale:'무관',style:'무관',details:emptyDetails()};
 const rows=[
 ['MIND','Multimodal Intelligence Lab','김하준','인공지능대학원',[2,0,1],22,18,11,0,'대형','원천·이론 중심',true,'시각·언어 통합 모델, 멀티모달 추론, 효율적 학습','VLM, VLA, 비전 언어, 이미지 이해','Efficient Visual-Language Reasoning','CVPR'],
 ['EDGE','Efficient AI Systems Lab','이서윤','컴퓨터공학과',[4,2,11],14,15,8,0,'중형','산학·응용 중심',true,'모델 압축, 저비트 양자화, 온디바이스 추론','4-bit 양자화, 온디바이스, 모델 압축, VLA','Low-bit Models for On-device Intelligence','MLSys'],
@@ -43,10 +44,21 @@ export const labs=rows.map((r,i)=>{
 });
 export function recruitmentStatus(lab,profile){return profile.course==='학부 인턴'?lab.intern:lab.recruiting;}
 export function matchingTopics(lab,profile){return profile.topics.filter(t=>lab.tags.includes(t));}
-export function matchingKeywords(lab,profile){const sources=[lab.keywords,lab.summary,lab.description||''].map(s=>s.toLowerCase());return [...new Set(profile.text.split(/[,，\n]+/).map(x=>x.trim()).filter(x=>{const text=x.replace(/\bAI\b|모델/gi,'').trim().toLowerCase();return text.length>1&&sources.some(s=>s.includes(text));}))];}
+export function matchingKeywords(){return [];}
 export function careerEvidence(lab,profile){if(!lab.alumni)return {known:false,count:0,total:0,label:'진로 정보 미공개'};const goal=goals.indexOf(profile.goal);const total=lab.alumni.reduce((s,x)=>s+x.count,0);if(goal===3)return {known:true,count:total,total,label:`공개 진로 사례 ${total}건`};const count=lab.alumni[goal]?.count||0;return {known:true,count,total,label:`${careerLabels[goal]} ${count}건 / 공개 ${total}건`};}
 export function connection(lab,profile){const kw=matchingKeywords(lab,profile);if(kw.length)return `${kw.join(' · ')} 관련 연구`;const mt=matchingTopics(lab,profile);return mt.length?`${mt.join(' · ')} 분야 일치`:'직접 일치 분야 없음';}
-export function rank(profile,{includeIneligible=false}={}){const weights=profile.goal===goals[2]?[65,25,10]:profile.goal===goals[0]?[65,15,20]:[70,20,10]; const tw=[.5,.3,.2].slice(0,profile.topics.length); const total=tw.reduce((a,b)=>a+b,0)||1;return labs.filter(l=>includeIneligible||recruitmentStatus(l,profile)!==false).map(l=>{const tag=profile.topics.reduce((s,t,i)=>s+(l.tags.includes(t)?tw[i]:0),0)/total; const lexical=matchingKeywords(l,profile).length?1:0;const topic=Math.round(100*(.9*tag+.1*lexical));const momentum=Math.round(100*(.5*l.papers/25+.5*l.top/16)); const career=profile.goal===goals[3]?50:!l.alumni?50:Math.round(100*l.alumni[goals.indexOf(profile.goal)].count/l.alumni.reduce((sum,a)=>sum+a.count,0));const style=(profile.scale==='무관'||l.scale===profile.scale?50:0)+(profile.style==='무관'||l.style===profile.style?50:0);const fit=Math.round(.7*career+.3*style);return {...l,topic,momentum,fit,score:Math.round((topic*weights[0]+momentum*weights[1]+fit*weights[2])/100),weights};}).sort((a,b)=>b.score-a.score||a.id-b.id);}
+export function rank(profile,{includeIneligible=false}={}){
+ const tw=[.5,.3,.2].slice(0,profile.topics.length),total=tw.reduce((a,b)=>a+b,0)||1;
+ return labs.filter(l=>includeIneligible||recruitmentStatus(l,profile)!==false).map(l=>{
+ const topic=profile.topics.reduce((sum,t,i)=>sum+(l.tags.includes(t)?tw[i]:0),0)/total;
+ const career=profile.goal===goals[3]||!l.alumni?.length? .5:l.alumni[goals.indexOf(profile.goal)].count/l.alumni.reduce((sum,a)=>sum+a.count,0);
+ const env=[];if(profile.scale!=='무관')env.push(l.scale==null ? .5 : Number(l.scale===profile.scale));if(profile.style!=='무관')env.push(l.style==null ? .5 : Number(l.style===profile.style));
+ const environment=env.length?env.reduce((a,b)=>a+b,0)/env.length:.5;
+ const activity=Math.min(l.papers/20,1);
+ const calc=calculateBase({topic,career,environment,activity},{career:profile.goal!==goals[3],environment:env.length>0});
+ return {...l,topic:Math.round(topic*100),momentum:Math.round(activity*100),careerScore:Math.round(career*100),environmentScore:Math.round(environment*100),fit:Math.round((career+environment)/2*100),score:calc.base,baseScore:calc.base,detailAdjustment:0,detailStatus:'NOT_CONNECTED',baseWeights:calc.weights};
+ }).sort((a,b)=>b.score-a.score||b.baseScore-a.baseScore||a.id-b.id);
+}
 
 export function conditionRecommendations(profile,kind,value){
  if(kind==='topic')return rank({...profile,topics:[value]}).filter(l=>l.tags.includes(value)).slice(0,3);
