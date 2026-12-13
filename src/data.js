@@ -1,3 +1,5 @@
+import {isPreprintSource} from './venue-label.js';
+import {researchText} from './profile-presentation.js';
 import {emptyDetails,calculateBase,finalizeScore} from './pipeline-v1.js';
 import {topics} from './taxonomy.js';
 import {exampleAssessments} from './example-assessments.js';
@@ -46,16 +48,25 @@ const exampleLabs=rows.map((r,i)=>{
  recruitment:[{course:'학부 인턴',status:r[11],period:null,requirement:'지원 동기 · 관심 연구 · 인턴 가능 기간'},{course:'대학원',status:i===9?false:i===6?null:true,period:null,requirement:'관련 분야 기초 · 연구 관심사 · 경험 정리'}]};
 });
 export const labs=[...publicLabs,...exampleLabs];
-export function recruitmentStatus(lab,profile){return profile.course==='학부 인턴'?lab.intern:lab.recruitingByCourse?lab.recruitingByCourse[profile.course]??null:lab.recruiting;}
+export function installPublicCatalog(catalog){
+ if(!Array.isArray(catalog)||!catalog.length||catalog.some((l,i)=>l.id!==i||l.dataset!=='public'||!Array.isArray(l.tags)))throw new Error('연구실 데이터 형식 오류');
+ catalog=catalog.map(l=>({...l,venues:(l.venues||[]).filter(v=>!isPreprintSource(v)),summary:researchText(l.summary),description:researchText(l.description)}));
+ publicLabs.splice(0,publicLabs.length,...catalog);
+ const examples=exampleLabs.map((lab,i)=>({...lab,id:catalog.length+i}));
+ labs.splice(0,labs.length,...catalog,...examples);
+}
+export function recruitmentStatus(lab,profile){if(lab.courseSupportByCourse)return lab.courseSupportByCourse[profile.course]??null;return profile.course==='학부 인턴'?lab.intern:lab.recruitingByCourse?lab.recruitingByCourse[profile.course]??null:lab.recruiting;}
+export function requiredDocsForCourse(lab,profile){const item=lab.recruitment?.find(r=>r.course===profile.course);return item&&Array.isArray(item.requiredDocs)?item.requiredDocs:lab.docs||[];}
 export function matchingTopics(lab,profile){return profile.topics.filter(t=>lab.tags.includes(t));}
 export function matchingKeywords(){return [];}
-export function careerEvidence(lab,profile){if(lab.careerCollectionStatus==='REVIEW')return {known:false,count:0,total:0,label:'공개 진로 분류 검토 중'};if(!lab.alumni?.length||!lab.alumni.some(a=>a.count>0))return {known:false,count:0,total:0,label:lab.dataset==='public'?'진로 정보 미확인':'진로 정보 미공개'};const goal=goals.indexOf(profile.goal);const total=lab.alumni.reduce((s,x)=>s+x.count,0);if(goal===3)return {known:true,count:total,total,label:`공개 진로 사례 ${total}건`};const count=lab.alumni[goal]?.count||0;return {known:true,count,total,label:`${careerLabels[goal]} ${count}건 / 공개 ${total}건`};}
+export function careerEvidence(lab,profile){if(lab.careerCollectionStatus==='REVIEW')return {known:false,count:0,total:0,label:'공개 진로 분류 검토 중'};if(!lab.alumni?.length||!lab.alumni.some(a=>a.count>0))return {known:false,count:0,total:0,label:lab.dataset==='public'?'진로 정보 미확인':'진로 정보 미공개'};const goal=goals.indexOf(profile.goal);const total=lab.alumni.reduce((s,x)=>s+x.count,0);if(goal===3)return {known:true,count:total,total,label:`졸업생 진로 사례 ${total}건`};const count=lab.alumni[goal]?.count||0;return {known:true,count,total,label:`${careerLabels[goal]} 진출 ${count}명`};}
 export function connection(lab,profile){const kw=matchingKeywords(lab,profile);if(kw.length)return `${kw.join(' · ')} 관련 연구`;const mt=matchingTopics(lab,profile);return mt.length?`${mt.join(' · ')} 분야 일치`:'직접 일치 분야 없음';}
 export function scoreLab(l,profile){
  const tw=[.5,.3,.2].slice(0,profile.topics.length),total=tw.reduce((a,b)=>a+b,0)||1;
  const topic=l.tags?.length&&profile.topics.length?profile.topics.reduce((sum,t,i)=>sum+(l.tags.includes(t)?tw[i]:0),0)/total:null;
  const ce=careerEvidence(l,profile);
- const features={topic,activity:l.paperCollectionStatus==='COMPLETE'&&Number.isFinite(l.papers)?Math.min(l.papers/20,1):null,career:ce.known&&ce.total>0?ce.count/ce.total:null,scale:l.scale==null?null:Number(l.scale===profile.scale),style:l.style==null?null:Number(l.style===profile.style)};
+ const knownStyle=Boolean(l.styles?.length||l.style?.trim());
+ const features={topic,activity:l.paperCollectionStatus==='COMPLETE'&&Number.isFinite(l.papers)?Math.min(l.papers/20,1):null,career:ce.known&&ce.total>0?ce.count/ce.total:null,scale:l.scale==null?null:Number(l.scale===profile.scale),style:knownStyle?Number(l.styles?.length?l.styles.includes(profile.style):l.style===profile.style):null};
  const active={career:profile.goal!==goals[3],scale:profile.scale!=='무관',style:profile.style!=='무관'};
  const calc=calculateBase(features,active),sample=l.dataset==='public'?publicAssessments(l,profile):exampleAssessments(l,profile),final=finalizeScore(calc.base,sample.assessments);
  const excluded=Object.keys(calc.weights).filter(k=>calc.weights[k]===0).map(key=>({key,reason:active[key]===false?'미정·무관':key==='activity'?'집계 미완료':l.dataset==='public'?(key==='career'&&l.careerCollectionStatus==='REVIEW'?'분류 검토 중':key==='scale'&&l.members!=null?'분류 미확정':'미확인'):'미공개'}));
@@ -69,5 +80,5 @@ export function conditionRecommendations(profile,kind,value){
  if(kind==='topic')return rank({...profile,topics:[value]}).filter(l=>l.tags.includes(value)).slice(0,3);
  if(kind==='course'){const p={...profile,course:value};return rank(p).filter(l=>recruitmentStatus(l,p)===true).slice(0,3);}
  if(kind==='career'){if(value===goals[3])return rank({...profile,goal:value}).slice(0,3);const p={...profile,goal:value};return rank(p).filter(l=>{const e=careerEvidence(l,p);return e.known&&e.count>0;}).slice(0,3);}
- return rank(profile).filter(l=>(profile.scale==='무관'||l.scale===profile.scale)&&(profile.style==='무관'||l.style===profile.style)).slice(0,3);
+ return rank(profile).filter(l=>(profile.scale==='무관'||l.scale===profile.scale)&&(profile.style==='무관'||(l.styles?.length?l.styles.includes(profile.style):l.style===profile.style))).slice(0,3);
 }

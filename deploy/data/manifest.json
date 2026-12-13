@@ -1,0 +1,43 @@
+{
+  "exported_at": "2026-12-13T16:40:46.066708+09:00",
+  "postgres_version": "17.7 (Homebrew)",
+  "vector_version": "0.8.1",
+  "tables": {
+    "collection_audit": 58,
+    "collection_review": 8,
+    "documents": 2325,
+    "lab_fact_evidence": 2307,
+    "lab_members": 1173,
+    "lab_papers": 956,
+    "lab_professors": 54,
+    "lab_profile_extractions": 45,
+    "lab_recruitment": 176,
+    "lab_topics": 145,
+    "lab_web_collection": 44,
+    "lab_webpages": 567,
+    "labs": 44,
+    "paper_collection_runs": 54,
+    "paper_venue_evidence": 1108,
+    "papers": 1108,
+    "professor_openalex_authors": 104,
+    "professor_papers": 1123,
+    "professors": 54,
+    "research_group_candidates": 54,
+    "source_snapshots": 1507,
+    "topic_definitions": 12,
+    "web_chunk_embeddings": 4391,
+    "web_document_chunks": 4527
+  },
+  "source_files": 1470,
+  "missing_source_files": [],
+  "files": {
+    "labfit.dump": {
+      "bytes": 34612569,
+      "sha256": "1af5b6be3ba15cdbeabf19e199705558e361e3eda86892cd7f781e2180ff5415"
+    },
+    "source-files.tar.gz": {
+      "bytes": 20982176,
+      "sha256": "21e888bacaeae08de6b7d8ac54885192a23d9745f2792591708f9f54e72c84df"
+    }
+  }
+}

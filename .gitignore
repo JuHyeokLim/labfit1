@@ -1,3 +1,11 @@
 node_modules/
 dist/
 .DS_Store
+.local/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+!.env.cloud.example

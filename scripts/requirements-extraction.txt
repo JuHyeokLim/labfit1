@@ -1,0 +1,2 @@
+-r requirements-embedding.txt
+jsonschema>=4.20,<5

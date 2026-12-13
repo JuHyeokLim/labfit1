@@ -1,71 +1,85 @@
 # Labfit — POSTECH 연구실 탐색
 
-React 18 + Vite 기반 과제 발표용 프로토타입.
+React + PostgreSQL 기반 과제 발표용 웹앱. 실제 DB의 연구실 44개·교수 54명을 조회한다.
 
 ## 실행
 
 ```sh
-npm install
 npm run dev
 ```
 
-## 검증·빌드
+브라우저: **http://127.0.0.1:5173/**
+
+DB 시작 → API(8000) → React(5173)를 함께 실행한다. 종료는 터미널에서 Ctrl+C. PostgreSQL은 별도로 유지되며 `python3 scripts/db.py stop`으로 종료할 수 있다.
+
+빌드한 화면을 실행할 때는 개발 서버를 종료한 뒤:
 
 ```sh
-node tests/pipeline-v1.test.mjs
 npm run build
-npm run preview
+npm start
 ```
 
-## 바로 시연하기
+브라우저: http://127.0.0.1:8000/
 
-1. 기본 ‘공개 연구실’ 화면에서 실제 연구그룹 5곳 확인
-2. ‘언어·멀티모달’ → ‘LLM 경량화’ → ‘비전·로보틱스’를 눌러 순위 변화 확인
-3. 연구실의 ‘점수 구성’을 펼쳐 배점·결측 항목 재정규화 확인
-4. 연구실 상세에서 공식 홈페이지·모집 안내·대표 논문·원문 출처 확인
-5. ‘판정 예시’로 전환하여 가상 연구실의 고정 판정·±10점 보정·원문 인용 확인
+## 현재 동작
 
-실제 자료와 가상 예시는 별도 데이터셋이며 같은 순위에 섞이지 않는다. 상세 입력을 실제로 해석하는 LLM·임베딩 API와 DB는 아직 연결하지 않았다. 공개 자료 화면에서 상세 입력은 보관·표시만 하고 보정은 0점이다. 예시 화면도 등록된 입력·선택 문맥과 일치할 때만 고정 판정을 사용한다.
+- PostgreSQL의 연구실 44곳·교수 54명, 연구 분야 태그 확보 43곳.
+- 조건별 추천, TOP 3, 전체 연구실, 비교·저장, 독립 상세 페이지.
+- 선택 항목 기반 기본 점수와 실제 상세 입력 임베딩·LLM 근거 판정.
+- 상세 분석 완료 후 결과 표시. 관심 분야 상세만 최대 ±10점 보정.
+- 학회·저널별 전체 수집 논문 집계, 논문 더보기·Abstract 펼치기.
+- 수집·저장 방식과 추천 기준 페이지.
+- SDS 촬영 케이스: 공식 현재 학생 9명(박사 4·석사 5), DB 대조 완료.
 
-## 실제 자료 범위
+## 클라우드 배포·팀원 공유
 
-`src/collected/postech-pilot.json`: 2026-12-12에 확인한 공개 자료의 수동 검토 스냅샷.
+- [실제 분석 포함 배포 방법](docs/CLOUD_DEPLOYMENT.md)
+- [데이터 수집 및 추천 파이프라인](docs/PRESENTATION_PIPELINE.md)
+- [참고용 촬영 순서·멘트](docs/RECORDING_SCENARIO.md)
 
-- 김형훈: Language & Intelligence Lab
-- 박은혁: Efficient Computing Lab
-- 김광인: Machine Learning and Vision Group
-- 곽수하·조민수·손진희: 공동 Computer Vision Lab (교수별 중복 등록 제외)
-- 김동우: Machine Learning Lab의 교수 연구그룹
+`Dockerfile`과 `render.yaml`로 React + 실제 Python API + PostgreSQL·pgvector를 배포한다. `deploy/data/`에는 전체 DB와 원본 파일이 포함되어 있어 재수집·재임베딩 없이 시작한다. 새 상세 입력은 실제 API로 분석하며 시나리오나 고정 문장으로 제한하지 않는다.
 
-AI 대학원 공식 연구분야·교수 소개에서 연결되는 연구그룹을 대상으로 한다. 전임교수만을 전수 수집한 목록이 아니다. ECo와 김동우 그룹은 상위 ML Lab과 연결되는 교수 연구그룹 단위로 표시한다.
+코드를 GitHub 저장소 루트에 올리고 Render의 New → Blueprint에서 선택한 뒤 `OPENAI_API_KEY`를 서버 환경변수에 입력한다. 앱·PostgreSQL이 생성되고 빈 DB에만 전체 자료를 자동 복원한다. 팀원 로그인은 사용자명 `labfit`, 서버 환경변수 `LABFIT_ACCESS_PASSWORD`에 표시된 접속 비밀번호다.
 
-연구 소개·모집·대표 논문·태그 근거에 원문 URL과 확인일을 보관한다. 태그는 공식 분류를 복제한 것이 아니라 공개 연구 내용에 따른 서비스용 수동 태깅이다. 사진은 원본 공식 URL을 참조하며 실패 시 대체 화면을 제공한다. 확인되지 않은 사진·인원·연구 성격을 만들어 채우지 않는다.
+Docker가 있는 PC·서버에서는 `.env.cloud.example`을 `.env.cloud`로 복사하고 값을 채운 뒤:
 
-### 논문 집계
+```sh
+docker compose --env-file .env.cloud up --build -d
+```
 
-활동 지표 기간은 이번 스냅샷의 2025~2026년이다. 공식 발표 목록에서 학회·Findings·저널 항목을 수기 확인한다. 중복 학회/워크숍 표기는 한 논문으로 계산한다. OpenAlex 일괄 수집은 아직 실행하지 않았다.
+전체 DB 이전·복원 검증은 완료했다. Docker 엔진·클라우드 계정 연결이 없는 현재 환경에서는 실제 이미지 빌드·클라우드 배포를 완료한 것은 아니다.
 
-- LIL: 2025년 7건 + 2026년 14건 = 21건
-- ECo: 2025년 학회 12건·저널 1건 + 2026년 학회 8건 = 21건
-- MLV: 2025년 3건 + 2026년 4건 = 7건
-- CV·김동우 그룹: 대표 논문만 확인, 전체 집계 검토 전으로 활동 점수 제외
+로컬 촬영 참고 조건: `http://127.0.0.1:5173/?case=sds#/`. 이 주소는 초기 입력만 설정하며 추천 점수·순위는 실제 코드가 계산한다.
 
-화면의 대표 논문 수와 전체 활동 집계는 다르다. 초록은 아직 수집하지 않았다. 향후 수집 자동화 시 원문 목록 및 학술 메타데이터와 재검산해야 한다.
+기존 `npm run share`는 Mac을 켜두는 임시 촬영 도구로, 제한된 기존 분석만 재사용한다. **현재 준비한 실제 분석 클라우드 배포와는 별개**이며 클라우드는 `scripts/cloud-start.py`로 실행한다.
 
-### 결측·제약
+## 검증
 
-ECo 재학생 12명은 공개 구성원 목록을 기준으로 세었다. 규모 구간 분류 기준은 아직 확정하지 않아 규모 점수는 제외한다. 공개 졸업생 소속은 보여주되 진로 경로 분류 검토 전이므로 진로 점수에 사용하지 않는다. 다른 연구실의 미확인 진로·인원도 제외한다.
+```sh
+npm test
+# 서버 실행 중
+npm run test:live
+python3 scripts/db.py verify
+npm run build
+```
 
-모집 안내는 확인일 기준이다. 일반 대학원 모집을 세부 석사·석박통합·박사 모집으로 임의 확장하지 않는다. 김동우 그룹의 ‘외부 학생 공석 없음’은 사용자 소속이 입력되지 않아 인턴 전체 모집 없음으로 처리하지 않고 원문 제약을 표시한다.
+## DB 자료 재적재
 
-## 구성
+기존 수집 원본이 있는 현재 프로젝트에서:
 
-- `taxonomy.js`: 확정 12개 태그
-- `pipeline-v1.js`: 60/15/15/5/5 배점, 결측 제외, 보정, 근거 검증
-- `public-data.js`: 실제 공개 스냅샷 변환 및 상세 판정 대기
-- `example-assessments.js`: 가상 예시 입력·문서·고정 판정
-- `data.js`: 데이터셋 분리, 필터·계산·정렬
-- `PublicSources.jsx`: 원문·확인일·수집 범위
-- `RecommendationEvidence.jsx`: 점수·제외 사유·예시 판정
+```sh
+npm run db:setup
+npm run db:import
+```
 
-북마크는 브라우저 저장소에, 추천 조건은 화면 세션에 유지된다. 점수는 합격 가능성이나 연구실의 절대 평가가 아니다.
+원본 HTML은 Git에서 제외되어 있다. 다른 컴퓨터에서 원본 없이 재구축하려면 수집 원본 또는 DB 백업을 함께 준비해야 한다.
+
+## 주요 파일
+
+- `scripts/server.py`: DB 조회 API, 빌드 파일 서빙.
+- `scripts/prepare-webapp-data.py`: 근거 기반 초기 태그·기존 공개 자료 적재.
+- `scripts/db.py`, `db/`: DB 실행·적재·검증·스키마.
+- `src/main.jsx`, `src/data.js`: React 화면 및 확정한 추천 점수 계산.
+- `tests/live-api.test.mjs`: 실제 API와 추천 계산 통합 검증.
+
+[수집·추천 파이프라인](docs/PRESENTATION_PIPELINE.md) · [DB 안내](db/README.md) · [연구실 목록 CSV](data/collection/resolved-labs.csv) · [실제 분석 클라우드 배포](docs/CLOUD_DEPLOYMENT.md)

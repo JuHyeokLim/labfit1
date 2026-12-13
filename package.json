@@ -1,1 +1,28 @@
-{"name":"labfit","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview --host 127.0.0.1"},"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1","lucide-react":"^0.468.0"},"devDependencies":{"vite":"^4.5.14"}}
+{
+  "name": "labfit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "embedding:prepare": "python3 scripts/embed-webpages.py prepare",
+    "embedding:run": "python3 scripts/embed-webpages.py run",
+    "embedding:status": "python3 scripts/embed-webpages.py status",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "preview": "python3 scripts/db.py start && python3 scripts/server.py --port 8000",
+    "start": "python3 scripts/db.py start && python3 scripts/server.py --port 8000",
+    "db:setup": "python3 scripts/db.py setup",
+    "db:import": "python3 scripts/db.py import && python3 scripts/prepare-webapp-data.py",
+    "test": "node tests/pipeline-v1.test.mjs",
+    "test:live": "node tests/live-api.test.mjs",
+    "share": "python3 scripts/start-recording-share.py"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^4.5.14"
+  }
+}

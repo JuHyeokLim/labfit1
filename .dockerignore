@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+.local
+.env
+.env.*
+!.env.example
+*.zip
+__pycache__
+**/__pycache__
+**/*.pyc
